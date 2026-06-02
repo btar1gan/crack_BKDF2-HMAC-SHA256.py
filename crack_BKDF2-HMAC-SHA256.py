@@ -12,8 +12,7 @@ key_length = 50
 target_bytes = binascii.unhexlify(target_hash_hex)
 salt_bytes = binascii.unhexlify(salt_hex)
 
-# Path ke wordlist kamu (misal: rockyou.txt)
-wordlist_path = "/home/tarigan/garage/rockyou.txt"
+wordlist_path = "/rockyou.txt"
 
 print("[*] Cracking Gitea hash... Please wait.")
 
@@ -22,7 +21,7 @@ try:
         for line in f:
             password = line.strip()
 
-            # Gitea menggunakan PBKDF2 dengan SHA256 secara default
+            # Gitea menggunakan PBKDF2 dengan SHA256 default
             dk = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt_bytes, iterations, dklen=key_length)
 
             if dk == target_bytes:
